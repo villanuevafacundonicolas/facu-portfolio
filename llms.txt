@@ -1,0 +1,37 @@
+# Facundo Nicolás Villanueva (Facu Villanueva)
+
+> Tech recruiter based in Salta, Argentina (GMT-3), working remotely. 5+ years running high-volume IT recruiting end to end, for technical, leadership and business roles. I design how the recruiting process runs: what gets automated, which rules every candidate record follows, and which metrics we track. On my own time I build HR software: I write the specs and verify each release, and AI coding agents write the code.
+
+## What I do
+
+- Full-cycle IT recruiting: sourcing with LinkedIn Recruiter and Boolean search, screening, structured interviews, offers and onboarding coordination.
+- Recruiting operations: automated candidate messaging and interview scheduling (Power Automate, Microsoft Bookings).
+- Evidence rules for the process: no assessment stands without an interview transcript, and every record carries a date, evidence and an owner.
+- Structured interviews scored on defined signals that add up to a calculable overall score.
+- Recruiting metrics: time to hire, turnover, tenure, hiring-manager turnaround, and candidate time from process start to technical interview.
+- Testing AI tools before they touch a hiring decision, and writing the rules for how a team uses them.
+
+## Independent work
+
+- [People (HRIS)](https://facuvillanueva.com.ar/#projects): multi-tenant HR system built around Argentine labor rules. In development and deployed. Walkthrough on request.
+- [ATS prototype](https://recruiting-app-peopleos1.vercel.app/demo): applicant tracking system with per-role pipelines. Live demo with sample data.
+- [Team Builder](https://facuvillanueva.com.ar/team-builder): free browser tool that proposes role assignments balancing skill fit and people's preferences.
+- [Automation governance template](https://github.com/villanuevafacundonicolas/claude-harness-template): open-source rules for running automated work with permissions, decision logs, rollback and approval gates.
+
+## Writing
+
+- [Método 01](https://facuvillanueva.com.ar/metodo/): how to test an AI in your hiring process (English and Spanish).
+- [Playbook 01](https://facuvillanueva.com.ar/playbooks/): job posts that attract candidates.
+- [Bitácora](https://facuvillanueva.com.ar/bitacora/): short notes on HR rules and automation.
+
+## Background
+
+- Bachelor's degree in Human Resources, UCES University (2022).
+- Languages: Spanish (native), English (upper-intermediate).
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/facundo-nicolas-villanueva/)
+- [GitHub](https://github.com/villanuevafacundonicolas)
+- Email: villanueva.facundo.nicolas@gmail.com
+- CV on request.
