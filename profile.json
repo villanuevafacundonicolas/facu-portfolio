@@ -14,7 +14,7 @@
   "projects": [
     {
       "name": "Applicant tracking system, live demo",
-      "url": "https://recruiting-app-peopleos1.vercel.app/demo",
+      "url": "https://ats-demo.facuvillanueva.com.ar/demo",
       "note": "multi-tenant, per-role pipelines."
     },
     {

@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/team-builder",
-      "destination": "https://teambuilder-peopleos1.vercel.app",
+      "destination": "https://teambuilder.facuvillanueva.com.ar",
       "permanent": false
     },
     {
       "source": "/incidente-rag",
-      "destination": "https://incidente-rag-peopleos1.vercel.app",
+      "destination": "https://incidente-rag.facuvillanueva.com.ar",
       "permanent": false
     },
     {

@@ -11,7 +11,7 @@
 - AI agents in production: orchestration, evals, governance and cost control.
 
 ## Projects
-- [Applicant tracking system, live demo](https://recruiting-app-peopleos1.vercel.app/demo): multi-tenant, per-role pipelines.
+- [Applicant tracking system, live demo](https://ats-demo.facuvillanueva.com.ar/demo): multi-tenant, per-role pipelines.
 - Full HRIS: multi-tenant, adaptive workflows per team, in build.
 - AI learning platform for HR teams: co-founder, in build.
 - [Team Builder](https://facuvillanueva.com.ar/team-builder): free browser tool for role assignment by fit and happiness.
