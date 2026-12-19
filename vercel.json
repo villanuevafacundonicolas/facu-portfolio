@@ -9,6 +9,11 @@
       "source": "/incidente-rag",
       "destination": "https://incidente-rag-peopleos1.vercel.app",
       "permanent": false
+    },
+    {
+      "source": "/llm",
+      "destination": "/llms.txt",
+      "permanent": true
     }
   ]
 }
