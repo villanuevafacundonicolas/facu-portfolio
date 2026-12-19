@@ -1,0 +1,82 @@
+{
+  "updated": "2026-12-19",
+  "name": "Facu Villanueva",
+  "site": "https://facuvillanueva.com.ar",
+  "summary": "Tech recruiter and full-stack developer based in Salta, Argentina. 5+ years running technical recruiting, and I build the hiring and HR software I needed: an applicant tracking system, a full HRIS, HR automations and a learning platform that teaches HR teams to use AI well.",
+  "whatIDo": [
+    "Technical recruiting since 2021: backend, full-stack and cloud profiles for U.S. clients from a LATAM talent base, end to end (sourcing, screening, psychometric assessment, structured interviews, offers, onboarding, pipeline reporting). In 2025: ~110 processes, 200+ interviews, 45 hires across 10+ product and consulting teams.",
+    "HR automation in production: self-service onboarding, 30-60-90 day check-ins, development plans and candidate tracking.",
+    "AI recruiting tools: interview-guide generators and a candidate scoring system with structured eval output, built with the Claude API and Claude Code.",
+    "People programs: internal communications and employer branding (2021-2024), OKR training, HR documentation for a SOC 2 compliance audit.",
+    "Full-stack product work: Next.js, TypeScript, Supabase, Vercel, MCP servers.",
+    "AI agents in production: orchestration, evals, governance and cost control."
+  ],
+  "projects": [
+    {
+      "name": "Applicant tracking system, live demo",
+      "url": "https://ats-demo.facuvillanueva.com.ar/demo",
+      "note": "multi-tenant, per-role pipelines."
+    },
+    {
+      "name": "Full HRIS",
+      "note": "multi-tenant, adaptive workflows per team, in build."
+    },
+    {
+      "name": "AI learning platform for HR teams",
+      "note": "co-founder, in build."
+    },
+    {
+      "name": "Team Builder",
+      "url": "https://facuvillanueva.com.ar/team-builder",
+      "note": "free browser tool for role assignment by fit and happiness."
+    },
+    {
+      "name": "Incidente RAG",
+      "url": "https://facuvillanueva.com.ar/incidente-rag",
+      "note": "live technical assessment for AI engineer interviews (Spanish)."
+    },
+    {
+      "name": "AI Governance Harness",
+      "url": "https://github.com/villanuevafacundonicolas/claude-harness-template",
+      "note": "framework for running autonomous agents safely."
+    }
+  ],
+  "resources": [
+    {
+      "name": "Método: cómo probar una IA en selección",
+      "path": "/metodo/"
+    },
+    {
+      "name": "Playbook: ofertas de trabajo",
+      "path": "/playbooks/"
+    },
+    {
+      "name": "Bitácora",
+      "path": "/bitacora/"
+    }
+  ],
+  "pages": [
+    "/",
+    "/metodo/",
+    "/playbooks/",
+    "/bitacora/",
+    "/bitacora/2026-10-19-retencion-de-datos-y-reingresos/"
+  ],
+  "contact": {
+    "linkedin": "https://www.linkedin.com/in/facundo-nicolas-villanueva/",
+    "email": "villanueva.facundo.nicolas@gmail.com",
+    "languages": "Spanish (native), English (upper intermediate)"
+  },
+  "education": [
+    "B.A. in Human Resources Management (2022)",
+    "Technical Degree in HR, Competency-Based Management (2020)"
+  ],
+  "certifications": [
+    "AI Fluency Framework & Foundations",
+    "AI Fluency for Builders",
+    "Model Context Protocol: Advanced Topics",
+    "Introduction to Agent Skills",
+    "Introduction to Subagents"
+  ],
+  "collaborations": "Open to occasional collaborations on AI-assisted hiring, HR automation and custom HR tools. Contact by email or LinkedIn."
+}
