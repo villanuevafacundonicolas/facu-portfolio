@@ -1,6 +1,6 @@
 # Facundo Nicolás Villanueva (Facu Villanueva)
 
-> Tech recruiter based in Salta, Argentina (GMT-3), working remotely. 5+ years running high-volume IT recruiting end to end, for technical, leadership and business roles. I design how the recruiting process runs: what gets automated, which rules every candidate record follows, and which metrics we track. On my own time I build HR software: I write the specs and verify each release, and AI coding agents write the code.
+> Tech recruiter based in Salta, Argentina (GMT-3), working remotely. 5+ years running high-volume IT recruiting end to end, for technical, leadership and business roles. I design how the recruiting process runs: what gets automated, which rules every candidate record follows, and which metrics we track. I also do independent product work on HR software: requirements, functional specs and release review.
 
 ## What I do
 
@@ -14,7 +14,8 @@
 ## Independent work
 
 - [People (HRIS)](https://facuvillanueva.com.ar/#projects): multi-tenant HR system built around Argentine labor rules. In development and deployed. Walkthrough on request.
-- [ATS prototype](https://recruiting-app-peopleos1.vercel.app/demo): applicant tracking system with per-role pipelines. Live demo with sample data.
+- [WorkPulse ATS](https://recruiting-app-peopleos1.vercel.app/demo): applicant tracking system for recruiting agencies, with per-role pipelines. Demo with fictional data; paused.
+- [RAG Incident](https://facuvillanueva.com.ar/incidente-rag): live technical assessment for AI Engineers built on a simulated RAG assistant with three planted failures.
 - [Team Builder](https://facuvillanueva.com.ar/team-builder): free browser tool that proposes role assignments balancing skill fit and people's preferences.
 - [Automation governance template](https://github.com/villanuevafacundonicolas/claude-harness-template): open-source rules for running automated work with permissions, decision logs, rollback and approval gates.
 
