@@ -1,6 +1,18 @@
 {
   "redirects": [
     {
+      "source": "/llms.txt",
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|PerplexityBot|Perplexity-User|MistralAI-User|Meta-ExternalAgent|meta-externalagent|meta-externalfetcher|DuckAssistBot|Amazonbot|CCBot|cohere-ai).*"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/team-builder",
       "destination": "https://teambuilder-peopleos1.vercel.app",
       "permanent": false
