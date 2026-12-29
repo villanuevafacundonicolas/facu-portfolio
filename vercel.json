@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/ats",
+      "destination": "https://ats-demo-peopleos1.vercel.app",
+      "permanent": false
+    },
+    {
       "source": "/llms.txt",
       "missing": [
         {

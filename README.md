@@ -1,8 +1,8 @@
-﻿# Facu Villanueva — HR/AI Builder
+﻿# Facu Villanueva
 
 **Live → [facuvillanueva.com.ar](https://facuvillanueva.com.ar)**
 
-My obsession is simple: help build the best teams. I come from HR (5+ years running real recruitment operations) and I direct AI systems to build the tools that hiring and people teams actually need — specified, staged and verified, not demos.
+Tech recruiter with 5+ years in recruiting. I design hiring tools and test the AI inside them before anyone relies on it.
 
 This repo is the source of my personal site.
 
@@ -11,7 +11,7 @@ This repo is the source of my personal site.
 | Project | Status | Link |
 |---|---|---|
 | **People** — full HRIS, real multi-tenant architecture | In build | — |
-| **Applicant Tracking System** — multi-tenant, per-role pipeline customization | Active | [Live demo](https://recruiting-app-peopleos1.vercel.app/demo) |
+| **ATS for recruiting agencies** — browser demo with fictional data | Demo | [Demo](https://facuvillanueva.com.ar/ats) |
 | **Team Builder** — proposes role assignments optimizing fit *and* people's happiness; runs 100% in the browser | Free | [Use it](https://facuvillanueva.com.ar/team-builder) · [repo](https://github.com/villanuevafacundonicolas/team-builder) |
 | **AI Governance Harness** — permission scoping, kill-switch, decision logs, rollback, promotion gates for autonomous agents | Open | [Fork it](https://github.com/villanuevafacundonicolas/claude-harness-template) |
 

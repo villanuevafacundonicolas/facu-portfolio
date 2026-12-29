@@ -14,7 +14,7 @@
 ## Independent work
 
 - [People (HRIS)](https://facuvillanueva.com.ar/#projects): multi-tenant HR system built around Argentine labor rules. In development and deployed. Walkthrough on request.
-- [WorkPulse ATS](https://recruiting-app-peopleos1.vercel.app/demo): applicant tracking system for recruiting agencies, with per-role pipelines. Demo with fictional data; paused.
+- [ATS for recruiting agencies](https://facuvillanueva.com.ar/ats): searches, pipeline, interviews and client updates, with an AI agent that prepares changes for a person to approve. Browser demo with fictional data, in Spanish.
 - [RAG Incident](https://facuvillanueva.com.ar/incidente-rag): live technical assessment for AI Engineers built on a simulated RAG assistant with three planted failures.
 - [Team Builder](https://facuvillanueva.com.ar/team-builder): free browser tool that proposes role assignments balancing skill fit and people's preferences.
 - [Automation governance template](https://github.com/villanuevafacundonicolas/claude-harness-template): open-source rules for running automated work with permissions, decision logs, rollback and approval gates.
