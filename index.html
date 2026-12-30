@@ -105,6 +105,7 @@
     font-size:.8rem; cursor:pointer; padding:6px 2px; transition:color .2s; letter-spacing:.02em;
   }
   nav ul button:hover, nav ul button.active{color:var(--accent);}
+  @media (max-width:960px){ nav .brand .email-text{display:none;} nav ul{gap:18px;} }
   .lang-toggle{
     font-family:var(--font-mono); font-size:.75rem; font-weight:600; letter-spacing:.02em;
     background:none; border:1px solid var(--border); border-radius:6px; padding:5px 10px;
@@ -218,6 +219,46 @@
   }
   .about-list .row .mk{font-family:var(--font-mono); color:var(--accent); flex-shrink:0;}
 
+  /* SOBRE MÍ: quién hace qué en una búsqueda */
+  .split{width:100%; border-collapse:collapse; text-align:left; line-height:1.55;}
+  .split caption{text-align:left; font-family:var(--font-display); font-weight:600; font-size:1.12rem; padding-bottom:14px;}
+  .split thead th{font-weight:500; font-size:.85rem; color:var(--text-1); padding:0 24px 10px 0;}
+  .split thead th:last-child{color:var(--accent);}
+  .split tbody tr{border-top:1px solid var(--border);}
+  .split tbody tr:last-child{border-bottom:1px solid var(--border);}
+  .split tbody th{font-family:var(--font-display); font-weight:600; font-size:1.05rem; width:22%;}
+  .split tbody th, .split td{padding:20px 24px 20px 0; vertical-align:top;}
+  .split td{font-size:.95rem; width:39%;}
+  .split .ai{color:var(--text-1);}
+  .split .me{color:var(--text-0);}
+  .split .who{display:none;}
+  @media (max-width:680px){
+    .split thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+    .split, .split tbody, .split tr, .split th, .split td, .split caption{display:block;}
+    .split tbody tr{padding:18px 0;}
+    .split tbody th, .split td{width:auto; padding:0;}
+    .split tbody th{margin-bottom:10px;}
+    .split td{display:grid; grid-template-columns:44px 1fr; margin-top:6px;}
+    .split .who{display:block; font-size:.85rem; color:var(--text-1);}
+    .split .me .who{color:var(--accent);}
+  }
+
+  /* PROYECTOS: texto y prueba visual */
+  .duo{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:center;}
+  .duo p + p{margin-top:12px;}
+  .shot{display:block; border-radius:6px; overflow:hidden; border:1px solid var(--border);}
+  .shot img{display:block; width:100%; height:auto;}
+  .card-btn{margin-top:20px;}
+  .facts{border:1px solid var(--border); border-radius:6px; padding:8px 20px; background:var(--bg);}
+  .card .facts-h{padding-top:10px; font-size:.85rem;}
+  .facts dl > div{display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:13px 0; font-size:.92rem;}
+  .facts dl > div + div{border-top:1px solid var(--border);}
+  .facts dt{color:var(--text-1);}
+  .facts dd{text-align:right;}
+  .facts .total dt{color:var(--text-0);}
+  .facts .total dd{color:var(--accent); font-family:var(--font-display); font-weight:600; font-size:1.5rem;}
+  @media (max-width:820px){.duo{grid-template-columns:1fr; gap:22px;}}
+
   .bring-list{display:flex; flex-direction:column;}
   .bring-row{
     display:grid; grid-template-columns:220px 1fr; gap:24px; padding:20px 0;
@@ -229,26 +270,18 @@
   .bring-row p{color:var(--text-1); font-size:.92rem; line-height:1.6;}
   @media (max-width:680px){.bring-row{grid-template-columns:1fr; gap:8px;}}
 
-  .skills-group{margin-bottom:22px;}
-  .skills-group .glabel{font-family:var(--font-mono); font-size:.75rem; color:var(--text-2); margin-bottom:10px;}
+  .skills-group{margin:26px 0;}
+  .skills-group .glabel{font-size:.92rem; color:var(--text-1); margin-bottom:10px;}
   .skills-grid{display:flex; flex-wrap:wrap; gap:9px;}
   .skill-chip{
     padding:7px 14px; border-radius:6px; background:var(--bg-raised);
     border:1px solid var(--border); font-size:.85rem; color:var(--text-0);
   }
-  .skill-chip.dev{color:var(--text-1); border-style:dashed;}
 
   footer{
     text-align:center; padding:60px 24px 80px; color:var(--text-2); font-size:.85rem;
     font-family:var(--font-mono);
   }
-  footer .status{
-    display:inline-flex; align-items:center; gap:8px; margin-bottom:18px;
-    padding:6px 14px; border:1px solid var(--border); border-radius:999px; font-size:.75rem;
-  }
-  footer .status .dot{width:6px; height:6px; border-radius:50%; background:var(--ok); box-shadow:0 0 6px var(--ok);}
-  footer a{color:var(--accent); text-decoration:none;}
-  footer a:hover{text-decoration:underline;}
 
   @media (max-width:640px){
     nav{padding:14px 18px;}
@@ -270,7 +303,6 @@
     <li><button data-target="about" data-i18n="nav.about">about</button></li>
     <li><button data-target="projects" data-i18n="nav.projects">projects</button></li>
     <li><button data-target="bring" data-i18n="nav.bring">what-i-bring</button></li>
-    <li><button data-target="manifesto" data-i18n="nav.why">why</button></li>
     <li><button data-target="skills" data-i18n="nav.skills">skills</button></li>
     <li><button data-target="contact" data-i18n="nav.contact">contact</button></li>
     <li>
@@ -290,29 +322,48 @@
   <div class="role-line"><span id="typewriter"></span><span class="cursor">_</span></div>
   <p class="thesis" data-i18n="hero.thesis">I'm a tech recruiter who also designs the tools a hiring team works with. On this page you'll find a method for testing AI before you trust it with candidates, and demos you can try.</p>
   <div class="hero-cta">
-    <a class="btn" href="https://wa.me/5493874498444?text=Hola%20Facu%2C%20vi%20tu%20sitio%20y%20quiero%20hablar" target="_blank" rel="noopener" data-i18n="hero.getInTouch">Get in touch →</a>
+    <a class="btn" href="https://wa.me/5493874498444?text=Hi%20Facu%2C%20I%20saw%20your%20site%20and%20I%27d%20like%20to%20talk" data-i18n-href="hero.wa" target="_blank" rel="noopener" data-i18n="hero.getInTouch">Get in touch →</a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/facundo-nicolas-villanueva/" target="_blank" rel="noopener">LinkedIn</a>
-    <button class="btn btn-ghost" data-target="manifesto" data-i18n="hero.whyBtn">Why this isn't just a job to me →</button>
   </div>
   <div class="scroll-hint"><span data-i18n="hero.scroll">scroll</span><span class="arrow">↓</span></div>
 </section>
 
 <section id="about">
   <div class="eyebrow"><span class="idx">01</span> <span data-i18n="about.eyebrow">[ABOUT]</span></div>
-  <h2 class="h" data-i18n="about.h">I help build the best teams</h2>
-  <p class="lede" data-i18n="about.lede">I started in Human Resources and kept running into the same problem: the tools didn't match how recruiting actually works. So I began defining how they should work and testing them with real processes in mind.</p>
-  <div class="about-list">
-    <div class="row"><span class="mk">→</span><span data-i18n="about.row1">I decide which parts of a hiring process AI can help with, and which ones stay with a person.</span></div>
-    <div class="row"><span class="mk">→</span><span data-i18n="about.row2">I write the requirements for HR software and check that what gets built meets them.</span></div>
-    <div class="row"><span class="mk">→</span><span data-i18n="about.row3">I test AI features with made-up cases that have a known answer before anyone relies on them.</span></div>
-    <div class="row"><span class="mk">→</span><span data-i18n="about.row4">5+ years recruiting for technical roles, from sourcing to onboarding.</span></div>
-  </div>
+  <h2 class="h" data-i18n="about.h">IT recruiter, and I also design recruiting tools</h2>
+  <p class="lede" data-i18n="about.lede">I've spent more than five years running IT searches from start to finish: from agreeing on the role with the manager to the new hire's first day. I work with AI every day. When a tool doesn't do what I need, I write down how it should work, put it together and test it with difficult cases.</p>
+  <table class="split">
+    <caption data-i18n="about.t.cap">How I split a search with AI</caption>
+    <thead><tr><th data-i18n="about.t.c1">Stage</th><th data-i18n="about.t.c2">AI</th><th data-i18n="about.t.c3">Me</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row" data-i18n="about.t.r1.s">Define the role</th>
+        <td class="ai"><span class="who" data-i18n="about.t.c2">AI</span><span data-i18n="about.t.r1.a">Organizes my notes and drafts the job post.</span></td>
+        <td class="me"><span class="who" data-i18n="about.t.c3">Me</span><span data-i18n="about.t.r1.b">I talk to the manager and we agree on what's a must and what can be learned.</span></td>
+      </tr>
+      <tr>
+        <th scope="row" data-i18n="about.t.r2.s">Source</th>
+        <td class="ai"><span class="who" data-i18n="about.t.c2">AI</span><span data-i18n="about.t.r2.a">Suggests other ways to search for the same profile.</span></td>
+        <td class="me"><span class="who" data-i18n="about.t.c3">Me</span><span data-i18n="about.t.r2.b">I read the profiles and choose who to write to.</span></td>
+      </tr>
+      <tr>
+        <th scope="row" data-i18n="about.t.r3.s">Interview</th>
+        <td class="ai"><span class="who" data-i18n="about.t.c2">AI</span><span data-i18n="about.t.r3.a">Summarizes, quoting what the person said.</span></td>
+        <td class="me"><span class="who" data-i18n="about.t.c3">Me</span><span data-i18n="about.t.r3.b">I ask, follow up and score with the same scorecard for everyone.</span></td>
+      </tr>
+      <tr class="human">
+        <th scope="row" data-i18n="about.t.r4.s">Decide</th>
+        <td class="ai"><span class="who" data-i18n="about.t.c2">AI</span><span data-i18n="about.t.r4.a">Nothing.</span></td>
+        <td class="me"><span class="who" data-i18n="about.t.c3">Me</span><span data-i18n="about.t.r4.b">I decide with the manager, based on written evidence. Every assessment has the name of the person who made it.</span></td>
+      </tr>
+    </tbody>
+  </table>
 </section>
 
 <section id="projects">
   <div class="eyebrow"><span class="idx">02</span> <span data-i18n="projects.eyebrow">[PROJECTS]</span></div>
   <h2 class="h" data-i18n="projects.h">Things you can read and try</h2>
-  <p class="lede" data-i18n="projects.lede">Start with the method. The demos use fictional data.</p>
+  <p class="lede" data-i18n="projects.lede">If you use AI to hire, start with the guide. If you'd rather click around, go straight to the ATS.</p>
 
   <div class="card featured">
     <div class="tag-featured"><span class="dot"></span><span data-i18n="projects.met.tag">FREE GUIDE</span></div>
@@ -322,38 +373,54 @@
     <a class="card-link" href="/metodo/" data-i18n="projects.met.link">→ Read the method</a>
   </div>
 
-  <div class="card featured">
-    <div class="tag-featured"><span class="dot"></span><span data-i18n="projects.ats.tag">DEMO WITH FICTIONAL DATA</span></div>
-    <h3 data-i18n="projects.ats.h">ATS for recruiting agencies</h3>
-    <p data-i18n="projects.ats.p">Searches, pipeline, interviews and client updates in one workspace. You can ask which candidates are stuck or who has an interview this week. If you ask for a change, it prepares it and waits for your approval. It doesn't recommend who to hire or reject. The demo runs in your browser; add your own OpenRouter key to try the AI agent. Interface in Spanish.</p>
-    <div class="tags"><span class="tag">ATS</span><span class="tag" data-i18n="projects.ats.tag3">AI Agent</span></div>
-    <a class="card-link" href="/ats" target="_blank" rel="noopener" data-i18n="projects.ats.link">→ Try the demo</a>
+  <div class="card featured duo">
+    <div class="duo-text">
+      <div class="tag-featured"><span class="dot"></span><span data-i18n="projects.ats.tag">OPEN DEMO, NO SIGN-UP</span></div>
+      <h3 data-i18n="projects.ats.h">ATS for recruiting agencies</h3>
+      <p data-i18n="projects.ats.p">It's where a recruiting agency keeps all its searches: who is at each stage, which interviews are coming up and what the client is waiting for. You can also talk to it. Ask “who is stuck?” or “which interviews do I have this week?”. If you ask it to change something, it shows you the change first and waits for your OK.</p>
+      <p data-i18n="projects.ats.p2">Go in and click on everything: it already has searches and candidates loaded, and you can't break anything. To talk to the AI you need an OpenRouter key, and there are free models. The interface is in Spanish.</p>
+      <a class="card-link" href="/ats" target="_blank" rel="noopener" data-i18n="projects.ats.link">→ Open the ATS</a>
+    </div>
+    <a class="shot" href="/ats" target="_blank" rel="noopener"><img src="/img/ats.webp" width="1200" height="712" loading="lazy" alt="ATS pipeline board with candidates by stage" data-i18n-alt="projects.ats.alt"></a>
   </div>
 
-  <div class="card">
-    <h3 data-i18n="projects.tb.h">Team Builder</h3>
-    <p data-i18n="projects.tb.p">A tool for a question I ask on every project: who should do what, given what this specific challenge demands? Load a team's soft skills and preferences, describe the project ahead, and it proposes role assignments — optimizing for fit and for people's happiness as two separate, visible dials, not one hidden average. Runs entirely in the browser: nothing typed in ever leaves the visitor's machine. Free for any HR team to use.</p>
-    <div class="tags"><span class="tag" data-i18n="projects.tb.tag">Free</span><span class="tag" data-i18n="projects.tb.tag1">Team Composition</span><span class="tag" data-i18n="projects.tb.tag2">Privacy by Design</span><span class="tag">No Backend</span></div>
-    <a class="card-link" href="/team-builder" target="_blank" rel="noopener" data-i18n="projects.tb.link">→ Use it free</a>
+  <div class="card featured duo">
+    <div class="duo-text">
+      <div class="tag-featured"><span class="dot"></span><span data-i18n="projects.tb.tag">FREE, NO SIGN-UP</span></div>
+      <h3 data-i18n="projects.tb.h">Team Builder: who does what on your next project</h3>
+      <p data-i18n="projects.tb.p">You add your team, say what's coming (a difficult client, a fixed date, technology nobody knows yet) and it suggests who takes each role. For each person you see two numbers: how well they fit and how much they'd enjoy the work. If the best person for a role is the one who would enjoy it least, it tells you.</p>
+      <p data-i18n="projects.tb.p2">You can move people around and take the plan away as a PDF. What you enter stays in your browser. There's a sample team to try it with. The interface is in Spanish.</p>
+      <a class="card-link" href="/team-builder" target="_blank" rel="noopener" data-i18n="projects.tb.link">→ Try it with the sample team</a>
+    </div>
+    <a class="shot" href="/team-builder" target="_blank" rel="noopener"><img src="/img/team-builder.webp" width="1200" height="633" loading="lazy" alt="Team Builder proposal with the person suggested for each role" data-i18n-alt="projects.tb.alt"></a>
   </div>
 
-  <div class="card">
-    <h3 data-i18n="projects.gov.h">AI Governance Harness</h3>
-    <p data-i18n="projects.gov.p">An operational framework for running autonomous AI agents safely in production: scoped permission boundaries, a kill-switch, versioned decision logs, rollback strategy, and staged promotion gates before any agent runs unattended — because the tools behind a team deserve the same rigor as the team itself.</p>
-    <div class="tags"><span class="tag" data-i18n="projects.gov.tag1">Agent Orchestration</span><span class="tag" data-i18n="projects.gov.tag2">Governance</span><span class="tag">Evals</span></div>
-    <a class="card-link" href="https://github.com/villanuevafacundonicolas/claude-harness-template" target="_blank" rel="noopener" data-i18n="projects.gov.link">→ Fork it, replicate it</a>
+  <div class="card featured duo">
+    <div class="duo-text">
+      <div class="tag-featured"><span class="dot"></span><span data-i18n="projects.people.tag">DEMO ON REQUEST</span></div>
+      <h3 data-i18n="projects.people.h">People: HR software for companies in Argentina</h3>
+      <p data-i18n="projects.people.p">Employee files, time off, org chart, documents and pay in one place, built around Argentine labor rules. For each raise it shows how much was left after inflation. I'll walk you through it on a call.</p>
+      <a class="btn card-btn" href="https://wa.me/5493874498444?text=Hi%20Facu%2C%20I%27d%20like%20to%20see%20a%20demo%20of%20People" data-i18n-href="projects.people.wa" target="_blank" rel="noopener" data-i18n="projects.people.link">Request a demo</a>
+    </div>
+    <div class="facts">
+      <p class="facts-h" data-i18n="projects.people.ex">Example</p>
+      <dl><div><dt data-i18n="projects.people.e1">Raise</dt><dd>+30%</dd></div><div><dt data-i18n="projects.people.e2">Inflation in the period</dt><dd>+34%</dd></div><div class="total"><dt data-i18n="projects.people.e3">Real raise</dt><dd>−3%</dd></div></dl>
+    </div>
   </div>
 
-  <div class="card featured">
-    <div class="tag-featured"><span class="dot"></span><span data-i18n="projects.people.tag">IN PROGRESS</span></div>
-    <h3>People</h3>
-    <p data-i18n="projects.people.p">An HR system for growing companies. Each company's data stays separate, and workflows adapt to how each team works.</p>
-    <div class="tags"><span class="tag">HRIS</span><span class="tag">Multi-Tenant</span><span class="tag" data-i18n="projects.people.tag3">Team Scaling</span></div>
+  <div class="card featured duo">
+    <div class="duo-text">
+      <div class="tag-featured"><span class="dot"></span><span data-i18n="projects.gov.tag">FREE TEMPLATE</span></div>
+      <h3 data-i18n="projects.gov.h">Rules for working with AI agents</h3>
+      <p data-i18n="projects.gov.p">An agent can change files, send messages or run while you sleep. Before giving it that much room, you should decide what it can do. These are the rules I started from, ready to copy and adapt, with an example filled in.</p>
+      <a class="card-link" href="https://github.com/villanuevafacundonicolas/claude-harness-template" target="_blank" rel="noopener" data-i18n="projects.gov.link">→ Copy the rules from GitHub</a>
+    </div>
+    <div class="facts"><dl class="rules"><div><dt data-i18n="projects.gov.r1.a">It isn't sure</dt><dd data-i18n="projects.gov.r1.b">Asks before going on</dd></div><div><dt data-i18n="projects.gov.r2.a">Money, messages or publishing</dt><dd data-i18n="projects.gov.r2.b">Waits for my OK, always</dd></div><div><dt data-i18n="projects.gov.r3.a">It made a mistake</dt><dd data-i18n="projects.gov.r3.b">The change can be undone</dd></div><div><dt data-i18n="projects.gov.r4.a">Something looks wrong</dt><dd data-i18n="projects.gov.r4.b">One file stops all the agents</dd></div></dl></div>
   </div>
 
   <div class="projects-cta">
     <p data-i18n="projects.cta.p">Hiring, or want to see how any of this actually works? I'll walk you through it.</p>
-    <a class="btn" href="https://wa.me/5493874498444?text=Hola%20Facu%2C%20vi%20tus%20proyectos%20y%20quiero%20hablar" target="_blank" rel="noopener" data-i18n="projects.cta.btn">Contact me →</a>
+    <a class="btn" href="https://wa.me/5493874498444?text=Hi%20Facu%2C%20I%20saw%20your%20projects%20and%20I%27d%20like%20to%20talk" data-i18n-href="projects.cta.wa" target="_blank" rel="noopener" data-i18n="projects.cta.btn">Contact me →</a>
   </div>
 </section>
 
@@ -387,71 +454,73 @@
       <p data-i18n="bring.r6.p">Automated workflows (Power Automate, Microsoft connectors) already running inside a real hiring operation: email triggers, candidate follow-ups, and recruitment-data traceability across the pipeline.</p>
     </div>
     <div class="bring-row">
-      <div><h3 data-i18n="bring.r7.h">Data Fluency</h3><div class="tagline" data-i18n="bring.r7.tag">in progress</div></div>
-      <p data-i18n="bring.r7.p">Building working fluency in Power BI and HR analytics to ground AI-directed automation in real operational numbers, not assumptions.</p>
+      <div><h3 data-i18n="bring.r7.h">HR data</h3></div>
+      <p data-i18n="bring.r7.p">I use Power BI to follow how each search is going: time to hire, days to the technical interview, how long managers take to answer, turnover and tenure.</p>
     </div>
-  </div>
-</section>
-
-<section id="manifesto">
-  <div class="eyebrow"><span class="idx">04</span> <span data-i18n="manifesto.eyebrow">[WHY]</span></div>
-  <h2 class="h" data-i18n="manifesto.h">Why this isn't just a job to me</h2>
-  <p class="lede" data-i18n="manifesto.lede">I've watched good teams get built by accident and bad ones get built on purpose — by whoever happened to be understaffed that quarter, not by anyone who actually thought about it. That gap is what I care about closing. Everything else on this page is downstream of that.</p>
-  <div class="about-list">
-    <div class="row"><span class="mk">→</span><span data-i18n="manifesto.row1">A team isn't a headcount number, and a hire isn't a checkbox at the end of a funnel. A pipeline is a series of judgment calls — most hiring tools are built to hide that, not support it.</span></div>
-    <div class="row"><span class="mk">→</span><span data-i18n="manifesto.row2">I don't build software to prove I can direct AI. I build it because the tools recruiters get handed were built by people who never sat in the chair, and it shows in what gets missed every day.</span></div>
-    <div class="row"><span class="mk">→</span><span data-i18n="manifesto.row3">Technology serves people, not the other way around. If a system makes a hiring decision faster but worse, it's not done — it's just fast.</span></div>
-    <div class="row"><span class="mk">→</span><span data-i18n="manifesto.row4">I'm not trying to sell you a SaaS on this page. Selling comes later, if at all. What I actually want is to compare notes with anyone building something real — a team, a product, a company — because how you build the team is the ceiling on everything else you build.</span></div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="eyebrow"><span class="idx">05</span> <span data-i18n="skills.eyebrow">[SKILLS]</span></div>
-  <h2 class="h" data-i18n="skills.h">Stack &amp; tools</h2>
+  <div class="eyebrow"><span class="idx">04</span> <span data-i18n="skills.eyebrow">[SKILLS]</span></div>
+  <h2 class="h" data-i18n="skills.h">Tools I use</h2>
 
   <div class="skills-group">
-    <div class="glabel" data-i18n="skills.g1">// AI &amp; AGENT SYSTEMS</div>
+    <div class="glabel" data-i18n="skills.g1">AI</div>
     <div class="skills-grid">
-      <span class="skill-chip">Claude / Claude Code</span>
-      <span class="skill-chip">opencode</span>
-      <span class="skill-chip" data-i18n="skills.g1.c3">Multi-Agent Orchestration</span>
-      <span class="skill-chip" data-i18n="skills.g1.c4">Agent Evals &amp; Fallback Design</span>
-      <span class="skill-chip" data-i18n="skills.g1.c5">Spec-Driven Development</span>
-      <span class="skill-chip" data-i18n="skills.g1.c6">Governance &amp; Audit Design</span>
+      <span class="skill-chip">Claude Code</span>
+      <span class="skill-chip">Codex</span>
+      <span class="skill-chip">OpenCode</span>
+      <span class="skill-chip">OpenRouter</span>
+      <span class="skill-chip" data-i18n="skills.g1.c3">MCP connectors</span>
+      <span class="skill-chip" data-i18n="skills.g1.c4">Evals: test cases, automatic graders and LLM-as-judge</span>
+      <span class="skill-chip" data-i18n="skills.g1.c5">Written specs</span>
+      <span class="skill-chip" data-i18n="skills.g1.c6">Rules and permissions for agents</span>
     </div>
   </div>
 
   <div class="skills-group">
-    <div class="glabel" data-i18n="skills.g2">// AUTOMATION &amp; DEPLOY</div>
+    <div class="glabel" data-i18n="skills.g2">Automation</div>
     <div class="skills-grid">
-      <span class="skill-chip">Microsoft Power Automate</span>
+      <span class="skill-chip">Power Automate</span>
+      <span class="skill-chip">Microsoft Bookings</span>
       <span class="skill-chip">Make</span>
-      <span class="skill-chip">Notion API</span>
-      <span class="skill-chip" data-i18n="skills.g2.c4">Vercel (Deploy &amp; Config)</span>
+      <span class="skill-chip">Slack</span>
+      <span class="skill-chip">Notion</span>
+      <span class="skill-chip" data-i18n="skills.g2.c4">Scheduled agents</span>
     </div>
   </div>
 
   <div class="skills-group">
-    <div class="glabel" data-i18n="skills.g3">// DATA (DEVELOPING)</div>
+    <div class="glabel" data-i18n="skills.g5">Product</div>
     <div class="skills-grid">
-      <span class="skill-chip dev">Power BI</span>
-      <span class="skill-chip dev" data-i18n="skills.g3.c2">HR Data Analytics</span>
+      <span class="skill-chip">GitHub</span>
+      <span class="skill-chip">Supabase</span>
+      <span class="skill-chip">Vercel</span>
     </div>
   </div>
 
   <div class="skills-group">
-    <div class="glabel" data-i18n="skills.g4">// RECRUITING &amp; HR</div>
+    <div class="glabel" data-i18n="skills.g3">Data</div>
     <div class="skills-grid">
-      <span class="skill-chip" data-i18n="skills.g4.c1">ATS Platforms</span>
+      <span class="skill-chip">Power BI</span>
+      <span class="skill-chip" data-i18n="skills.g3.c2">Hiring metrics</span>
+    </div>
+  </div>
+
+  <div class="skills-group">
+    <div class="glabel" data-i18n="skills.g4">Recruiting</div>
+    <div class="skills-grid">
       <span class="skill-chip">LinkedIn Recruiter</span>
-      <span class="skill-chip" data-i18n="skills.g4.c3">Sourcing &amp; Pipeline Management</span>
-      <span class="skill-chip" data-i18n="skills.g4.c4">Stakeholder Management</span>
+      <span class="skill-chip" data-i18n="skills.g4.c3">Boolean search</span>
+      <span class="skill-chip" data-i18n="skills.g4.c4">Structured interviews</span>
+      <span class="skill-chip" data-i18n="skills.g4.c5">Scorecards</span>
+      <span class="skill-chip" data-i18n="skills.g4.c1">ATS</span>
     </div>
   </div>
 </section>
 
 <section id="contact">
-  <div class="eyebrow"><span class="idx">06</span> <span data-i18n="contact.eyebrow">[CONTACT]</span></div>
+  <div class="eyebrow"><span class="idx">05</span> <span data-i18n="contact.eyebrow">[CONTACT]</span></div>
   <h2 class="h" data-i18n="contact.h">Get in touch</h2>
   <div class="grid2">
     <div class="card">
@@ -466,65 +535,110 @@
 </section>
 
 <footer>
-  <div class="status"><span class="dot"></span><span data-i18n="footer.status">let's talk — I'd love to look at your people engine and how to scale it</span></div>
-  <div data-i18n="footer.built">built by <a href="mailto:villanueva.facundo.nicolas@gmail.com">facu villanueva</a> · updated as I keep shipping</div>
+  <div data-i18n="footer.built">Made by Facu Villanueva in Salta, Argentina.</div>
 </footer>
 
 <script>
   // ---------- i18n ----------
   const I18N = {
     en: {
+      "about.h": "IT recruiter, and I also design recruiting tools",
+      "about.lede": "I've spent more than five years running IT searches from start to finish: from agreeing on the role with the manager to the new hire's first day. I work with AI every day. When a tool doesn't do what I need, I write down how it should work, put it together and test it with difficult cases.",
+      "about.t.cap": "How I split a search with AI",
+      "about.t.c1": "Stage",
+      "about.t.c2": "AI",
+      "about.t.c3": "Me",
+      "about.t.r1.s": "Define the role",
+      "about.t.r1.a": "Organizes my notes and drafts the job post.",
+      "about.t.r1.b": "I talk to the manager and we agree on what's a must and what can be learned.",
+      "about.t.r2.s": "Source",
+      "about.t.r2.a": "Suggests other ways to search for the same profile.",
+      "about.t.r2.b": "I read the profiles and choose who to write to.",
+      "about.t.r3.s": "Interview",
+      "about.t.r3.a": "Summarizes, quoting what the person said.",
+      "about.t.r3.b": "I ask, follow up and score with the same scorecard for everyone.",
+      "about.t.r4.s": "Decide",
+      "about.t.r4.a": "Nothing.",
+      "about.t.r4.b": "I decide with the manager, based on written evidence. Every assessment has the name of the person who made it.",
+      "projects.lede": "If you use AI to hire, start with the guide. If you'd rather click around, go straight to the ATS.",
+      "projects.ats.tag": "OPEN DEMO, NO SIGN-UP",
+      "projects.ats.p": "It's where a recruiting agency keeps all its searches: who is at each stage, which interviews are coming up and what the client is waiting for. You can also talk to it. Ask “who is stuck?” or “which interviews do I have this week?”. If you ask it to change something, it shows you the change first and waits for your OK.",
+      "projects.ats.p2": "Go in and click on everything: it already has searches and candidates loaded, and you can't break anything. To talk to the AI you need an OpenRouter key, and there are free models. The interface is in Spanish.",
+      "projects.ats.alt": "ATS pipeline board with candidates by stage",
+      "projects.ats.link": "→ Open the ATS",
+      "projects.tb.tag": "FREE, NO SIGN-UP",
+      "projects.tb.h": "Team Builder: who does what on your next project",
+      "projects.tb.p": "You add your team, say what's coming (a difficult client, a fixed date, technology nobody knows yet) and it suggests who takes each role. For each person you see two numbers: how well they fit and how much they'd enjoy the work. If the best person for a role is the one who would enjoy it least, it tells you.",
+      "projects.tb.p2": "You can move people around and take the plan away as a PDF. What you enter stays in your browser. There's a sample team to try it with. The interface is in Spanish.",
+      "projects.tb.alt": "Team Builder proposal with the person suggested for each role",
+      "projects.tb.link": "→ Try it with the sample team",
+      "projects.gov.tag": "FREE TEMPLATE",
+      "projects.gov.h": "Rules for working with AI agents",
+      "projects.gov.p": "An agent can change files, send messages or run while you sleep. Before giving it that much room, you should decide what it can do. These are the rules I started from, ready to copy and adapt, with an example filled in.",
+      "projects.gov.r1.a": "It isn't sure",
+      "projects.gov.r1.b": "Asks before going on",
+      "projects.gov.r2.a": "Money, messages or publishing",
+      "projects.gov.r2.b": "Waits for my OK, always",
+      "projects.gov.r3.a": "It made a mistake",
+      "projects.gov.r3.b": "The change can be undone",
+      "projects.gov.r4.a": "Something looks wrong",
+      "projects.gov.r4.b": "One file stops all the agents",
+      "projects.gov.link": "→ Copy the rules from GitHub",
+      "projects.people.tag": "DEMO ON REQUEST",
+      "projects.people.h": "People: HR software for companies in Argentina",
+      "projects.people.p": "Employee files, time off, org chart, documents and pay in one place, built around Argentine labor rules. For each raise it shows how much was left after inflation. I'll walk you through it on a call.",
+      "projects.people.ex": "Example",
+      "projects.people.e1": "Raise",
+      "projects.people.e2": "Inflation in the period",
+      "projects.people.e3": "Real raise",
+      "projects.people.link": "Request a demo",
+      "bring.r7.h": "HR data",
+      "bring.r7.p": "I use Power BI to follow how each search is going: time to hire, days to the technical interview, how long managers take to answer, turnover and tenure.",
+      "skills.h": "Tools I use",
+      "skills.g1": "AI",
+      "skills.g1.c3": "MCP connectors",
+      "skills.g1.c4": "Evals: test cases, automatic graders and LLM-as-judge",
+      "skills.g1.c5": "Written specs",
+      "skills.g1.c6": "Rules and permissions for agents",
+      "skills.g2": "Automation",
+      "skills.g2.c4": "Scheduled agents",
+      "skills.g5": "Product",
+      "skills.g3": "Data",
+      "skills.g3.c2": "Hiring metrics",
+      "skills.g4": "Recruiting",
+      "skills.g4.c1": "ATS",
+      "skills.g4.c3": "Boolean search",
+      "skills.g4.c4": "Structured interviews",
+      "skills.g4.c5": "Scorecards",
+      "footer.built": "Made by Facu Villanueva in Salta, Argentina.",
+      "hero.wa": "https://wa.me/5493874498444?text=Hi%20Facu%2C%20I%20saw%20your%20site%20and%20I%27d%20like%20to%20talk",
+      "projects.cta.wa": "https://wa.me/5493874498444?text=Hi%20Facu%2C%20I%20saw%20your%20projects%20and%20I%27d%20like%20to%20talk",
+      "projects.people.wa": "https://wa.me/5493874498444?text=Hi%20Facu%2C%20I%27d%20like%20to%20see%20a%20demo%20of%20People",
       title: "Facu Villanueva — Tech Recruiter & HR Tools",
       description: "Facu Villanueva. Tech recruiter who designs hiring tools and tests the AI inside them.",
       "nav.copyTitle": "Copy email to clipboard",
       "nav.about": "about",
       "nav.projects": "projects",
       "nav.bring": "what-i-bring",
-      "nav.why": "why",
       "nav.skills": "skills",
       "nav.contact": "contact",
       roles: ["Tech Recruiter", "HR Tools & Process Design", "AI Evaluation for Hiring"],
       "hero.thesis": "I'm a tech recruiter who also designs the tools a hiring team works with. On this page you'll find a method for testing AI before you trust it with candidates, and demos you can try.",
       "hero.getInTouch": "Get in touch →",
-      "hero.whyBtn": "Why this isn't just a job to me →",
       "hero.scroll": "scroll",
       "hero.badgeNew": "new",
       "hero.badge": "Free playbook: job posts that attract candidates →",
       "hero.badgeMetodo": "Free method: how to test an AI in your hiring process →",
       "about.eyebrow": "[ABOUT]",
-      "about.h": "I help build the best teams",
-      "about.lede": "I started in Human Resources and kept running into the same problem: the tools didn't match how recruiting actually works. So I began defining how they should work and testing them with real processes in mind.",
-      "about.row1": "I decide which parts of a hiring process AI can help with, and which ones stay with a person.",
-      "about.row2": "I write the requirements for HR software and check that what gets built meets them.",
-      "about.row3": "I test AI features with made-up cases that have a known answer before anyone relies on them.",
-      "about.row4": "5+ years recruiting for technical roles, from sourcing to onboarding.",
       "projects.eyebrow": "[PROJECTS]",
       "projects.h": "Things you can read and try",
-      "projects.lede": "Start with the method. The demos use fictional data.",
 
       "projects.met.tag": "FREE GUIDE",
       "projects.met.h": "How to test an AI in your hiring process before you trust it with candidates",
       "projects.met.p": "Six steps to find out where an AI gets things wrong when it summarizes interviews, scores answers or screens CVs. Includes a worked example of a case with a trap.",
       "projects.met.tag2": "Recruiting",
-      "projects.met.link": "→ Read the method",      "projects.people.tag": "IN PROGRESS",
-      "projects.people.p": "An HR system for growing companies. Each company's data stays separate, and workflows adapt to how each team works.",
-      "projects.people.tag3": "Team Scaling",
-      "projects.ats.tag": "DEMO WITH FICTIONAL DATA",
+      "projects.met.link": "→ Read the method",
       "projects.ats.h": "ATS for recruiting agencies",
-      "projects.ats.p": "Searches, pipeline, interviews and client updates in one workspace. You can ask which candidates are stuck or who has an interview this week. If you ask for a change, it prepares it and waits for your approval. It doesn't recommend who to hire or reject. The demo runs in your browser; add your own OpenRouter key to try the AI agent. Interface in Spanish.",
-      "projects.ats.tag3": "AI Agent",
-      "projects.ats.link": "→ Try the demo",
-      "projects.tb.tag": "Free",
-      "projects.tb.h": "Team Builder",
-      "projects.tb.p": "A tool for a question I ask on every project: who should do what, given what this specific challenge demands? Load a team's soft skills and preferences, describe the project ahead, and it proposes role assignments — optimizing for fit and for people's happiness as two separate, visible dials, not one hidden average. Runs entirely in the browser: nothing typed in ever leaves the visitor's machine. Free for any HR team to use.",
-      "projects.tb.tag1": "Team Composition",
-      "projects.tb.tag2": "Privacy by Design",
-      "projects.tb.link": "→ Use it free",
-      "projects.gov.h": "AI Governance Harness",
-      "projects.gov.p": "An operational framework for running autonomous AI agents safely in production: scoped permission boundaries, a kill-switch, versioned decision logs, rollback strategy, and staged promotion gates before any agent runs unattended — because the tools behind a team deserve the same rigor as the team itself.",
-      "projects.gov.tag1": "Agent Orchestration",
-      "projects.gov.tag2": "Governance",
-      "projects.gov.link": "→ Fork it, replicate it",
       "projects.cta.p": "Hiring, or want to see how any of this actually works? I'll walk you through it.",
       "projects.cta.btn": "Contact me →",
       "bring.eyebrow": "[WHAT-I-BRING]",
@@ -548,88 +662,108 @@
       "bring.r6.h": "Recruitment Automation, in Production",
       "bring.r6.tag": "shipped, not theoretical",
       "bring.r6.p": "Automated workflows (Power Automate, Microsoft connectors) already running inside a real hiring operation: email triggers, candidate follow-ups, and recruitment-data traceability across the pipeline.",
-      "bring.r7.h": "Data Fluency",
-      "bring.r7.tag": "in progress",
-      "bring.r7.p": "Building working fluency in Power BI and HR analytics to ground AI-directed automation in real operational numbers, not assumptions.",
-      "manifesto.eyebrow": "[WHY]",
-      "manifesto.h": "Why this isn't just a job to me",
-      "manifesto.lede": "I've watched good teams get built by accident and bad ones get built on purpose — by whoever happened to be understaffed that quarter, not by anyone who actually thought about it. That gap is what I care about closing. Everything else on this page is downstream of that.",
-      "manifesto.row1": "A team isn't a headcount number, and a hire isn't a checkbox at the end of a funnel. A pipeline is a series of judgment calls — most hiring tools are built to hide that, not support it.",
-      "manifesto.row2": "I don't build software to prove I can direct AI. I build it because the tools recruiters get handed were built by people who never sat in the chair, and it shows in what gets missed every day.",
-      "manifesto.row3": "Technology serves people, not the other way around. If a system makes a hiring decision faster but worse, it's not done — it's just fast.",
-      "manifesto.row4": "I'm not trying to sell you a SaaS on this page. Selling comes later, if at all. What I actually want is to compare notes with anyone building something real — a team, a product, a company — because how you build the team is the ceiling on everything else you build.",
       "skills.eyebrow": "[SKILLS]",
-      "skills.h": "Stack &amp; tools",
-      "skills.g1": "// AI &amp; AGENT SYSTEMS",
-      "skills.g1.c3": "Multi-Agent Orchestration",
-      "skills.g1.c4": "Agent Evals &amp; Fallback Design",
-      "skills.g1.c5": "Spec-Driven Development",
-      "skills.g1.c6": "Governance &amp; Audit Design",
-      "skills.g2": "// AUTOMATION &amp; DEPLOY",
-      "skills.g2.c4": "Vercel (Deploy &amp; Config)",
-      "skills.g3": "// DATA (DEVELOPING)",
-      "skills.g3.c2": "HR Data Analytics",
-      "skills.g4": "// RECRUITING &amp; HR",
-      "skills.g4.c1": "ATS Platforms",
-      "skills.g4.c3": "Sourcing &amp; Pipeline Management",
-      "skills.g4.c4": "Stakeholder Management",
       "contact.eyebrow": "[CONTACT]",
-      "contact.h": "Get in touch",
-      "footer.status": "let's talk — I'd love to look at your people engine and how to scale it",
-      "footer.built": "built by <a href=\"mailto:villanueva.facundo.nicolas@gmail.com\">facu villanueva</a> · updated as I keep shipping"
+      "contact.h": "Get in touch"
     },
     es: {
+      "about.h": "Recruiter IT, y también diseño herramientas para reclutar",
+      "about.lede": "Hace más de cinco años que llevo búsquedas IT completas: desde acordar el puesto con el manager hasta el primer día de la persona. Trabajo con IA todos los días. Cuando una herramienta no me sirve, escribo cómo debería funcionar, la armo y la pruebo con casos difíciles.",
+      "about.t.cap": "Cómo me reparto una búsqueda con la IA",
+      "about.t.c1": "Etapa",
+      "about.t.c2": "La IA",
+      "about.t.c3": "Yo",
+      "about.t.r1.s": "Definir el puesto",
+      "about.t.r1.a": "Ordena mis notas y hace el borrador del aviso.",
+      "about.t.r1.b": "Hablo con el manager y acordamos qué es indispensable y qué se puede aprender.",
+      "about.t.r2.s": "Buscar",
+      "about.t.r2.a": "Propone otras formas de buscar el mismo perfil.",
+      "about.t.r2.b": "Leo los perfiles y elijo a quién escribirle.",
+      "about.t.r3.s": "Entrevistar",
+      "about.t.r3.a": "Resume, con la cita de lo que dijo la persona.",
+      "about.t.r3.b": "Pregunto, repregunto y puntúo con la misma grilla para todos.",
+      "about.t.r4.s": "Decidir",
+      "about.t.r4.a": "Nada.",
+      "about.t.r4.b": "Decidimos con el manager, con evidencia escrita. Cada evaluación lleva el nombre de quien la hizo.",
+      "projects.lede": "Si usás IA para seleccionar, empezá por la guía. Si preferís tocar algo, andá directo al ATS.",
+      "projects.ats.tag": "DEMO ABIERTA, SIN REGISTRO",
+      "projects.ats.p": "Es donde una consultora lleva todas sus búsquedas: quién está en cada etapa, qué entrevistas se vienen y qué está esperando el cliente. Además le podés hablar. Preguntale «¿quién está trabado?» o «¿qué entrevistas tengo esta semana?». Si le pedís un cambio, primero te lo muestra y espera tu OK.",
+      "projects.ats.p2": "Entrá y tocá todo: ya tiene búsquedas y candidatos cargados, y no podés romper nada. Para hablar con la IA necesitás una clave de OpenRouter, y hay modelos gratis.",
+      "projects.ats.alt": "Tablero del ATS con candidatos por etapa",
+      "projects.ats.link": "→ Entrá al ATS",
+      "projects.tb.tag": "GRATIS, SIN REGISTRO",
+      "projects.tb.h": "Team Builder: quién hace qué en tu próximo proyecto",
+      "projects.tb.p": "Cargás a tu equipo, contás lo que se viene (un cliente difícil, una fecha fija, una tecnología que nadie domina) y te propone quién ocupa cada rol. De cada persona ves dos números: cuánto encaja y cuánto disfrutaría ese trabajo. Si la mejor para un rol es la que menos lo disfruta, te lo dice.",
+      "projects.tb.p2": "Podés mover a la gente de lugar y llevarte el plan en PDF. Lo que cargás queda en tu navegador. Si no querés empezar de cero, hay un equipo de ejemplo.",
+      "projects.tb.alt": "Propuesta de Team Builder con la persona sugerida para cada rol",
+      "projects.tb.link": "→ Probalo con el equipo de ejemplo",
+      "projects.gov.tag": "PLANTILLA GRATIS",
+      "projects.gov.h": "Reglas para trabajar con agentes de IA",
+      "projects.gov.p": "Un agente puede cambiar archivos, mandar mensajes o trabajar mientras dormís. Antes de darle tanto margen conviene decidir qué puede hacer. Estas son las reglas de las que partí, listas para copiar y adaptar, con un ejemplo completo. Están en inglés.",
+      "projects.gov.r1.a": "No está seguro",
+      "projects.gov.r1.b": "Pregunta antes de seguir",
+      "projects.gov.r2.a": "Plata, mensajes o publicar",
+      "projects.gov.r2.b": "Espera mi OK, siempre",
+      "projects.gov.r3.a": "Se equivocó",
+      "projects.gov.r3.b": "El cambio se puede deshacer",
+      "projects.gov.r4.a": "Algo anda mal",
+      "projects.gov.r4.b": "Un archivo frena a todos los agentes",
+      "projects.gov.link": "→ Copiá las reglas de GitHub",
+      "projects.people.tag": "DEMO A PEDIDO",
+      "projects.people.h": "People: sistema de RR.HH. para empresas argentinas",
+      "projects.people.p": "Legajos, licencias, organigrama, documentos y sueldos en un solo lugar, pensado para las reglas laborales de acá. En cada aumento te muestra cuánto quedó después de la inflación. Te lo muestro en una llamada.",
+      "projects.people.ex": "Ejemplo",
+      "projects.people.e1": "Aumento",
+      "projects.people.e2": "Inflación del período",
+      "projects.people.e3": "Aumento real",
+      "projects.people.link": "Pedí una demo",
+      "bring.r7.h": "Datos de RR.HH.",
+      "bring.r7.p": "Uso Power BI para seguir cómo viene cada búsqueda: tiempo de contratación, días hasta la entrevista técnica, cuánto tardan los managers en responder, rotación y antigüedad.",
+      "skills.h": "Herramientas que uso",
+      "skills.g1": "IA",
+      "skills.g1.c3": "Conectores MCP",
+      "skills.g1.c4": "Evals: casos de prueba, correctores automáticos y LLM-as-judge",
+      "skills.g1.c5": "Especificaciones escritas",
+      "skills.g1.c6": "Reglas y permisos para agentes",
+      "skills.g2": "Automatización",
+      "skills.g2.c4": "Agentes programados",
+      "skills.g5": "Producto",
+      "skills.g3": "Datos",
+      "skills.g3.c2": "Métricas de selección",
+      "skills.g4": "Selección",
+      "skills.g4.c1": "ATS",
+      "skills.g4.c3": "Búsqueda booleana",
+      "skills.g4.c4": "Entrevistas estructuradas",
+      "skills.g4.c5": "Grillas de evaluación",
+      "footer.built": "Hecho por Facu Villanueva en Salta, Argentina.",
+      "hero.wa": "https://wa.me/5493874498444?text=Hola%20Facu%2C%20vi%20tu%20sitio%20y%20quiero%20hablar",
+      "projects.cta.wa": "https://wa.me/5493874498444?text=Hola%20Facu%2C%20vi%20tus%20proyectos%20y%20quiero%20hablar",
+      "projects.people.wa": "https://wa.me/5493874498444?text=Hola%20Facu%2C%20quiero%20ver%20una%20demo%20de%20People",
       title: "Facu Villanueva — Tech Recruiter & HR Tools",
       description: "Facu Villanueva. Recruiter IT que diseña herramientas de selección y prueba la IA que usan.",
       "nav.copyTitle": "Copiar email al portapapeles",
       "nav.about": "sobre mí",
       "nav.projects": "proyectos",
       "nav.bring": "lo que aporto",
-      "nav.why": "por qué",
       "nav.skills": "skills",
       "nav.contact": "contacto",
       roles: ["Recruiter IT", "Diseño de procesos y herramientas de RR.HH.", "Evaluación de IA para selección"],
       "hero.thesis": "Soy recruiter IT y además diseño las herramientas con las que trabaja un equipo de selección. Acá vas a encontrar un método para probar una IA antes de confiarle candidatos y demos para usar.",
       "hero.getInTouch": "Escribime →",
-      "hero.whyBtn": "Por qué esto no es un laburo más para mí →",
       "hero.scroll": "scroll",
       "hero.badgeNew": "nuevo",
       "hero.badge": "Playbook gratis: ofertas de trabajo que atraen candidatos →",
       "hero.badgeMetodo": "Método gratis: cómo probar una IA en tu proceso de selección →",
       "about.eyebrow": "[SOBRE MÍ]",
-      "about.h": "Ayudo a armar los mejores equipos",
-      "about.lede": "Empecé en Recursos Humanos y siempre me topaba con el mismo problema: las herramientas no reflejaban cómo se trabaja en selección. Así que empecé a definir cómo deberían funcionar y a probarlas pensando en procesos reales.",
-      "about.row1": "Defino en qué partes de un proceso de selección puede ayudar la IA y cuáles quedan en manos de una persona.",
-      "about.row2": "Escribo los requisitos de software de RR.HH. y verifico que lo que se construye los cumpla.",
-      "about.row3": "Pruebo las funciones con IA usando casos inventados con respuesta conocida antes de que alguien dependa de ellas.",
-      "about.row4": "5+ años reclutando perfiles técnicos, desde la búsqueda hasta el onboarding.",
       "projects.eyebrow": "[PROYECTOS]",
       "projects.h": "Para leer y para probar",
-      "projects.lede": "Empezá por el método. Las demos usan datos ficticios.",
 
       "projects.met.tag": "GUÍA GRATIS",
       "projects.met.h": "Cómo probar una IA en tu proceso de selección antes de confiarle candidatos",
       "projects.met.p": "Seis pasos para saber dónde se equivoca una IA cuando resume entrevistas, puntúa respuestas o filtra CVs. Incluye un ejemplo resuelto de un caso con trampa.",
       "projects.met.tag2": "Selección",
-      "projects.met.link": "→ Leé el método",      "projects.people.tag": "EN CONSTRUCCIÓN",
-      "projects.people.p": "Un sistema de RR.HH. para empresas que crecen. Los datos de cada empresa quedan separados y los flujos se adaptan a cómo trabaja cada equipo.",
-      "projects.people.tag3": "Escalado de Equipos",
-      "projects.ats.tag": "DEMO CON DATOS FICTICIOS",
+      "projects.met.link": "→ Leé el método",
       "projects.ats.h": "ATS para consultoras de selección",
-      "projects.ats.p": "Búsquedas, pipeline, entrevistas y avances para el cliente en un solo lugar. Podés preguntarle qué candidatos están trabados o quién tiene entrevista esta semana. Si le pedís un cambio, lo prepara y espera tu aprobación. No recomienda a quién contratar ni a quién descartar. La demo corre en tu navegador; con tu propia clave de OpenRouter probás el agente de IA.",
-      "projects.ats.tag3": "Agente de IA",
-      "projects.ats.link": "→ Probá la demo",
-      "projects.tb.tag": "Gratis",
-      "projects.tb.h": "Team Builder",
-      "projects.tb.p": "Una herramienta para una pregunta que me hago en cada proyecto: ¿quién debería hacer qué, dado lo que este desafío puntual exige? Cargás las habilidades blandas y preferencias de un equipo, describís el proyecto que tienen por delante, y propone quién ocupa cada rol — optimizando encaje y bienestar como dos variables separadas y visibles, no un promedio escondido. Corre entera en el navegador: nada de lo que se carga sale de la máquina de quien la usa. Gratis para cualquier equipo de RR.HH.",
-      "projects.tb.tag1": "Composición de Equipos",
-      "projects.tb.tag2": "Privacidad por Diseño",
-      "projects.tb.link": "→ Usala gratis",
-      "projects.gov.h": "Arnés de Gobernanza de IA",
-      "projects.gov.p": "Un marco operativo para correr agentes de IA autónomos con seguridad en producción: límites de permisos acotados, un interruptor de emergencia, logs de decisiones versionados, estrategia de rollback, y gates de promoción escalonados antes de que cualquier agente corra sin supervisión — porque las herramientas detrás de un equipo merecen el mismo rigor que el equipo mismo.",
-      "projects.gov.tag1": "Orquestación de Agentes",
-      "projects.gov.tag2": "Gobernanza",
-      "projects.gov.link": "→ Forkealo, replicalo",
       "projects.cta.p": "¿Estás contratando o querés ver cómo funciona esto en serio? Te lo muestro.",
       "projects.cta.btn": "Escribime →",
       "bring.eyebrow": "[LO QUE APORTO]",
@@ -653,35 +787,9 @@
       "bring.r6.h": "Automatización de Reclutamiento, en Producción",
       "bring.r6.tag": "entregado, no teórico",
       "bring.r6.p": "Flujos automatizados (Power Automate, conectores de Microsoft) corriendo ya dentro de una operación de hiring real: triggers de email, seguimiento de candidatos, y trazabilidad de datos de reclutamiento a lo largo del pipeline.",
-      "bring.r7.h": "Fluidez en Datos",
-      "bring.r7.tag": "en progreso",
-      "bring.r7.p": "Construyendo fluidez de trabajo en Power BI y HR analytics para fundamentar la automatización dirigida por IA en números operativos reales, no en supuestos.",
-      "manifesto.eyebrow": "[POR QUÉ]",
-      "manifesto.h": "Por qué esto no es un laburo más para mí",
-      "manifesto.lede": "Vi buenos equipos armarse de casualidad y malos equipos armarse a propósito — por quien haya estado corto de gente ese trimestre, no por alguien que realmente lo pensó. Esa brecha es lo que me importa cerrar. Todo lo demás en esta página viene de ahí.",
-      "manifesto.row1": "Un equipo no es un número de headcount, y una contratación no es un checkbox al final de un funnel. Un pipeline es una serie de decisiones de criterio — la mayoría de las herramientas de hiring están hechas para ocultar eso, no para apoyarlo.",
-      "manifesto.row2": "No construyo software para demostrar que puedo dirigir IA. Lo construyo porque las herramientas que les dan a los recruiters las hizo gente que nunca se sentó en esa silla, y se nota en lo que se pierde todos los días.",
-      "manifesto.row3": "La tecnología está al servicio de las personas, no al revés. Si un sistema hace una decisión de contratación más rápida pero peor, no está terminado — solo es rápido.",
-      "manifesto.row4": "No estoy tratando de venderte un SaaS en esta página. Vender viene después, si es que viene. Lo que realmente quiero es intercambiar ideas con cualquiera que esté armando algo real — un equipo, un producto, una empresa — porque cómo armás el equipo es el techo de todo lo demás que construís.",
       "skills.eyebrow": "[SKILLS]",
-      "skills.h": "Stack y herramientas",
-      "skills.g1": "// IA Y SISTEMAS DE AGENTES",
-      "skills.g1.c3": "Orquestación Multi-Agente",
-      "skills.g1.c4": "Evals de Agentes y Diseño de Fallback",
-      "skills.g1.c5": "Desarrollo Guiado por Especificación",
-      "skills.g1.c6": "Gobernanza y Diseño de Auditoría",
-      "skills.g2": "// AUTOMATIZACIÓN Y DEPLOY",
-      "skills.g2.c4": "Vercel (Deploy y Config)",
-      "skills.g3": "// DATOS (EN DESARROLLO)",
-      "skills.g3.c2": "HR Data Analytics",
-      "skills.g4": "// RECLUTAMIENTO Y HR",
-      "skills.g4.c1": "Plataformas ATS",
-      "skills.g4.c3": "Sourcing y Gestión de Pipeline",
-      "skills.g4.c4": "Gestión de Stakeholders",
       "contact.eyebrow": "[CONTACTO]",
-      "contact.h": "Hablemos",
-      "footer.status": "hablemos — me encantaría ver tu motor de personas y cómo escalarlo",
-      "footer.built": "hecho por <a href=\"mailto:villanueva.facundo.nicolas@gmail.com\">facu villanueva</a> · actualizado a medida que sigo shippeando"
+      "contact.h": "Hablemos"
     }
   };
 
@@ -709,6 +817,10 @@
     document.querySelectorAll('[data-i18n-title]').forEach(el => {
       const key = el.getAttribute('data-i18n-title');
       if(dict[key] !== undefined) el.setAttribute('title', dict[key]);
+    });
+
+    [['href','data-i18n-href'],['alt','data-i18n-alt']].forEach(([attr, data]) => {
+      document.querySelectorAll('[' + data + ']').forEach(el => el.setAttribute(attr, dict[el.getAttribute(data)]));
     });
 
     document.querySelectorAll('[data-lang-label]').forEach(el => {
