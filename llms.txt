@@ -26,7 +26,6 @@
 
 - [Método 01](https://facuvillanueva.com.ar/metodo/): how to test an AI in your hiring process (English and Spanish).
 - [Playbook 01](https://facuvillanueva.com.ar/playbooks/): job posts that attract candidates.
-- [Bitácora](https://facuvillanueva.com.ar/bitacora/): short notes on HR rules and automation.
 
 ## Background
 
