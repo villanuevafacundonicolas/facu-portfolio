@@ -13,7 +13,7 @@
 
 ## Case study
 
-- [Six manual steps became one approval](https://facuvillanueva.com.ar/hiring-pipeline/): a recruiting pipeline where candidate emails, interview reports and the technical review run on their own and a person approves. Built with Power Automate, Microsoft Bookings and meeting transcripts. About 110 hours saved over roughly 300 candidates in 150 searches (my own estimate).
+- [Six manual steps became one approval](https://facuvillanueva.com.ar/hiring-pipeline/): a recruiting pipeline where candidate emails, interview reports and the technical review run on their own and a person approves. Built with Power Automate, Microsoft Bookings and meeting transcripts. About 110 hours saved over roughly 300 candidates in 110 searches (my own estimate).
 
 ## Independent work
 
