@@ -13,11 +13,10 @@
 
 ## Independent work
 
-- [People (HRIS)](https://facuvillanueva.com.ar/#projects): multi-tenant HR system built around Argentine labor rules. In development and deployed. Walkthrough on request.
-- [ATS for recruiting agencies](https://facuvillanueva.com.ar/ats): searches, pipeline, interviews and client updates, with an AI agent that prepares changes for a person to approve. Browser demo with fictional data, in Spanish.
-- [RAG Incident](https://facuvillanueva.com.ar/incidente-rag): live technical assessment for AI Engineers built on a simulated RAG assistant with three planted failures.
-- [Team Builder](https://facuvillanueva.com.ar/team-builder): free browser tool that proposes role assignments balancing skill fit and people's preferences.
-- [Automation governance template](https://github.com/villanuevafacundonicolas/claude-harness-template): open-source rules for running automated work with permissions, decision logs, rollback and approval gates.
+- [People](https://facuvillanueva.com.ar/#projects): HR system for companies in Argentina, built around local labor rules. Employee files, time off, org chart, documents and pay. Demo on request.
+- [ATS for recruiting agencies](https://facuvillanueva.com.ar/ats): open demo, no sign-up, in Spanish. Searches, pipeline, interviews and client updates, with an AI assistant that shows each change and waits for a person to approve it. The data is fictional.
+- [Team Builder](https://facuvillanueva.com.ar/team-builder): free browser tool, in Spanish. Suggests who takes each role on a project, showing how well each person fits and how much they would enjoy the work.
+- [Rules for working with AI agents](https://github.com/villanuevafacundonicolas/claude-harness-template): free template. When an agent must ask, what needs human approval, how to undo a change and how to stop every agent.
 
 ## Writing
 
