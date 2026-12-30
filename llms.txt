@@ -13,7 +13,7 @@
 
 ## Independent work
 
-- [People](https://facuvillanueva.com.ar/#projects): HR system for companies in Argentina, built around local labor rules. Employee files, time off, org chart, documents and pay. Demo on request.
+- [HR system for companies in Argentina](https://facuvillanueva.com.ar/#projects): built around local labor rules, with a demo on request. Employee files, time off, org chart, documents and pay.
 - [ATS for recruiting agencies](https://facuvillanueva.com.ar/ats): open demo, no sign-up, in Spanish. Searches, pipeline, interviews and client updates, with an AI assistant that shows each change and waits for a person to approve it. The data is fictional.
 - [Team Builder](https://facuvillanueva.com.ar/team-builder): free browser tool, in Spanish. Suggests who takes each role on a project, showing how well each person fits and how much they would enjoy the work.
 - [Rules for working with AI agents](https://github.com/villanuevafacundonicolas/claude-harness-template): free template. When an agent must ask, what needs human approval, how to undo a change and how to stop every agent.
