@@ -10,7 +10,7 @@ This repo is the source of my personal site.
 
 | Project | Status | Link |
 |---|---|---|
-| **People** — full HRIS, real multi-tenant architecture | In build | — |
+| **HR system** — full HRIS, real multi-tenant architecture | In build | — |
 | **ATS for recruiting agencies** — browser demo with fictional data | Demo | [Demo](https://facuvillanueva.com.ar/ats) |
 | **Team Builder** — proposes role assignments optimizing fit *and* people's happiness; runs 100% in the browser | Free | [Use it](https://facuvillanueva.com.ar/team-builder) · [repo](https://github.com/villanuevafacundonicolas/team-builder) |
 | **AI Governance Harness** — permission scoping, kill-switch, decision logs, rollback, promotion gates for autonomous agents | Open | [Fork it](https://github.com/villanuevafacundonicolas/claude-harness-template) |
