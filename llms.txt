@@ -1,6 +1,6 @@
 # Facundo Nicolás Villanueva (Facu Villanueva)
 
-> AI engineer based in Salta, Argentina (GMT-3), working remotely. I automate workflows and processes, design agent systems where a person approves what matters, and build with low-code and AI. Behind it: 5+ years running high-volume IT recruiting end to end, so I know where hiring processes break and which rules every record must follow.
+> AI engineer based in Salta, Argentina (GMT-3). I build AI systems for HR teams: I automate workflows and processes, design agent systems where a person approves what matters, and build with low-code and AI. Behind it: 5+ years running high-volume IT recruiting end to end, so I know where hiring processes break and which rules every record must follow.
 
 ## What I do
 
@@ -37,4 +37,4 @@
 - [LinkedIn](https://www.linkedin.com/in/facundo-nicolas-villanueva/)
 - [GitHub](https://github.com/villanuevafacundonicolas)
 - Email: villanueva.facundo.nicolas@gmail.com
-- CV on request.
+- Have a project? Write to me through any of the links above.
