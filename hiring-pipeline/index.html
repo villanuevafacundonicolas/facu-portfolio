@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Six manual steps became one approval — Facu Villanueva</title>
+<meta name="description" content="Case study: a recruiting pipeline where emails, interview reports and the technical review run on their own and a person only approves. About 110 hours saved, by my estimate.">
+<link rel="canonical" href="https://facuvillanueva.com.ar/hiring-pipeline/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://facuvillanueva.com.ar/hiring-pipeline/">
+<meta property="og:title" content="Six manual steps became one approval">
+<meta property="og:description" content="A recruiting pipeline that runs on its own while a person approves what matters. About 110 hours saved, by my estimate.">
+<meta property="og:image" content="https://facuvillanueva.com.ar/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Six manual steps became one approval","inLanguage":["en","es"],"url":"https://facuvillanueva.com.ar/hiring-pipeline/",
+"author":{"@type":"Person","name":"Facundo Nicolás Villanueva","alternateName":"Facu Villanueva","jobTitle":"AI Engineer","url":"https://facuvillanueva.com.ar/"},
+"about":["Workflow automation","Recruiting operations","Human-in-the-loop automation","Power Automate"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--raised:#111214;--border:#262626;--soft:#1a1b1e;--t0:#fafafa;--t1:#9a9a9a;--t2:#5a5c60;--accent:#f5a623;--ok:#3ecf8e;--bad:#e5564b;
+--fd:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
+body{font:16px/1.55 var(--fb);color:var(--t0);background:linear-gradient(var(--soft) 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,var(--soft) 1px,transparent 1px) 0 0/44px 100%,var(--bg);background-attachment:fixed;overflow-x:clip}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);background:rgba(10,10,10,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.brand{font:700 1rem var(--fd);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.navr{display:flex;gap:14px;align-items:center;font-size:.9rem;color:var(--t1)}
+.navr a{text-decoration:none}.navr a:hover{color:var(--accent)}
+.lang{font:600 .75rem var(--fm);background:none;border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--t1);cursor:pointer;min-height:36px}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
+.lang .on{color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+section{padding:clamp(40px,7vw,80px) 0;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:0}
+h1{font:700 clamp(36px,6vw,58px)/1.04 var(--fd);letter-spacing:-.02em;max-width:16ch}
+h2{font:700 clamp(24px,3.4vw,32px)/1.1 var(--fd);margin-bottom:10px}
+.lede{color:var(--t1);font-size:1.08rem;max-width:62ch;margin-top:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.num{background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:18px}
+.num b{display:block;font:700 clamp(32px,5vw,46px)/1 var(--fd);color:var(--accent)}
+.num span{color:var(--t1);font-size:.95rem}
+.note{color:var(--t2);font-size:.85rem;margin-top:10px}
+@media(max-width:600px){.nums{grid-template-columns:minmax(0,1fr)}}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+@media(max-width:820px){.vs{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--raised);border:1px solid var(--border);border-radius:14px;padding:18px}
+.col h3{font:600 1.05rem var(--fd);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.col h3 i{width:10px;height:10px;border-radius:50%}
+.steps{list-style:none;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:9px;background:var(--bg);border:1px solid var(--border);font-size:.95rem}
+.steps li span.k{font:600 .8rem var(--fm);color:var(--t2);padding-top:2px}
+.before li{border-left:3px solid var(--bad)}
+.flow{list-style:none;display:grid;gap:0}
+.flow li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:0 0 14px}
+.flow li::before{content:"";position:absolute;left:12px;top:22px;bottom:0;width:3px;background:var(--border)}
+.flow li:last-child::before{display:none}
+.flow .d{position:relative;z-index:1;width:26px;height:26px;border-radius:50%;border:3px solid var(--ok);background:var(--bg)}
+.flow .h .d{border-color:var(--accent);background:var(--accent)}
+.flow b{display:block;font-weight:600}
+.flow small{color:var(--t1);font-size:.88rem}
+.flow .h b{color:var(--accent)}
+.trig{display:inline-block;font:600 .72rem var(--fm);color:var(--ok);border:1px solid #1f4d38;border-radius:5px;padding:1px 6px;margin-bottom:3px}
+.math{display:grid;gap:14px;margin-top:22px;max-width:760px}
+.row b{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:6px}
+.row b em{font-style:normal;color:var(--accent);font-family:var(--fm)}
+.bar{height:22px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--accent)}
+.bar.dim i{background:#8a6423}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:18px}
+.card h3{font:600 1.05rem var(--fd);margin-bottom:6px}
+.card p{color:var(--t1);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font:500 .8rem var(--fm);border:1px solid var(--border);border-radius:6px;padding:4px 9px;color:var(--t1)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:9px;font:600 .95rem var(--fb);text-decoration:none;background:var(--accent);color:#0a0a0a}
+.btn.g{background:none;color:var(--t0);border:1px solid var(--border)}
+.btn:hover{filter:brightness(1.08)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 40px;color:var(--t2);font-size:.85rem}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><span class="dot"></span>Facu Villanueva</a>
+  <div class="navr">
+    <a href="/"><span data-l="en">← back to site</span><span data-l="es">← volver al sitio</span></a>
+    <button class="lang" id="lang" type="button" aria-label="Toggle language / Cambiar idioma"><span data-k="en">EN</span> / <span data-k="es">ES</span></button>
+  </div>
+</nav>
+<main>
+<section>
+  <p class="trig"><span data-l="en">CASE STUDY</span><span data-l="es">CASO</span></p>
+  <h1><span data-l="en">Six manual steps became one approval</span><span data-l="es">Seis pasos a mano que ahora son una aprobación</span></h1>
+  <p class="lede"><span data-l="en">A recruiting operation where every candidate went through six hand-made steps. Now emails, interview reports and the technical review run on their own, and a person only approves.</span><span data-l="es">Una operación de reclutamiento donde cada candidato pasaba por seis pasos hechos a mano. Ahora los mails, los informes de entrevista y la revisión técnica salen solos, y una persona solo aprueba.</span></p>
+  <div class="nums">
+    <div class="num"><b>≈110 h</b><span data-l="en">saved</span><span data-l="es">ahorradas</span></div>
+    <div class="num"><b>≈300</b><span data-l="en">candidates</span><span data-l="es">candidatos</span></div>
+    <div class="num"><b>≈150</b><span data-l="en">searches</span><span data-l="es">búsquedas</span></div>
+  </div>
+  <p class="note"><span data-l="en">My own estimate.</span><span data-l="es">Estimación mía.</span></p>
+</section>
+
+<section>
+  <h2><span data-l="en">Before and after</span><span data-l="es">Antes y después</span></h2>
+  <div class="vs">
+    <div class="col">
+      <h3><i style="background:var(--bad)"></i><span data-l="en">Before: six steps by hand, in a chain</span><span data-l="es">Antes: seis pasos a mano, en posta</span></h3>
+      <ol class="steps before">
+        <li><span class="k">1</span><span><span data-l="en">Email every interested candidate</span><span data-l="es">Mandar mail a cada interesado</span></span></li>
+        <li><span class="k">2</span><span><span data-l="en">Read and process each reply</span><span data-l="es">Leer y procesar cada respuesta</span></span></li>
+        <li><span class="k">3</span><span><span data-l="en">Schedule the interview</span><span data-l="es">Coordinar la entrevista</span></span></li>
+        <li><span class="k">4</span><span><span data-l="en">Write the feedback by hand</span><span data-l="es">Armar el feedback a mano</span></span></li>
+        <li><span class="k">5</span><span><span data-l="en">Take it to the hiring leads</span><span data-l="es">Llevárselo a los líderes</span></span></li>
+        <li><span class="k">6</span><span><span data-l="en">Schedule the interview with them</span><span data-l="es">Coordinar la entrevista con ellos</span></span></li>
+      </ol>
+    </div>
+    <div class="col">
+      <h3><i style="background:var(--ok)"></i><span data-l="en">After: it runs, a person approves</span><span data-l="es">Después: corre solo, una persona aprueba</span></h3>
+      <ol class="flow">
+        <li><span class="d"></span><div><span class="trig"><span data-l="en">search assigned</span><span data-l="es">búsqueda asignada</span></span><b><span data-l="en">Automatic email with a booking link</span><span data-l="es">Mail automático con link para agendar</span></b></div></li>
+        <li><span class="d"></span><div><span class="trig"><span data-l="en">candidate books</span><span data-l="es">el candidato reserva</span></span><b><span data-l="en">Interview on the calendar</span><span data-l="es">Entrevista en el calendario</span></b></div></li>
+        <li><span class="d"></span><div><span class="trig"><span data-l="en">1 h after the interview</span><span data-l="es">1 h después de la entrevista</span></span><b><span data-l="en">Transcript pulled, report drafted</span><span data-l="es">Se busca la transcripción y se arma el informe</span></b></div></li>
+        <li class="h"><span class="d"></span><div><b><span data-l="en">The recruiter approves the report</span><span data-l="es">Quien recluta aprueba el informe</span></b><small><span data-l="en">Nothing reaches a lead without this.</span><span data-l="es">Sin esto no le llega nada a un líder.</span></small></div></li>
+        <li><span class="d"></span><div><span class="trig"><span data-l="en">moves to technical</span><span data-l="es">pasa a técnica</span></span><b><span data-l="en">CV sent to the technical lead</span><span data-l="es">El CV va al referente técnico</span></b></div></li>
+        <li class="h"><span class="d"></span><div><b><span data-l="en">The lead approves and gets a booking link</span><span data-l="es">El referente aprueba y recibe el link para agendar</span></b></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span data-l="en">Where the 110 hours come from</span><span data-l="es">De dónde salen las 110 horas</span></h2>
+  <div class="math">
+    <div class="row"><b><span><span data-l="en">Reports: 300 × 20 min</span><span data-l="es">Informes: 300 × 20 min</span></span><em>≈100 h</em></b><div class="bar"><i style="width:91%"></i></div></div>
+    <div class="row"><b><span><span data-l="en">Emails: 300 × 2 min</span><span data-l="es">Mails: 300 × 2 min</span></span><em>≈10 h</em></b><div class="bar dim"><i style="width:9%"></i></div></div>
+  </div>
+  <p class="note"><span data-l="en">My estimate of the time each task took by hand. The report is where the time went.</span><span data-l="es">Mi estimación del tiempo que llevaba cada tarea a mano. El informe era donde se iba el tiempo.</span></p>
+</section>
+
+<section>
+  <h2><span data-l="en">What a person still decides</span><span data-l="es">Lo que sigue decidiendo una persona</span></h2>
+  <div class="cards">
+    <div class="card"><h3><span data-l="en">The interview report</span><span data-l="es">El informe de entrevista</span></h3><p><span data-l="en">The draft quotes what the candidate said. The recruiter reads it, fixes it and approves it before anyone sees it.</span><span data-l="es">El borrador cita lo que dijo la persona. Quien recluta lo lee, lo corrige y lo aprueba antes de que lo vea nadie.</span></p></div>
+    <div class="card"><h3><span data-l="en">Who goes to the technical interview</span><span data-l="es">Quién pasa a la entrevista técnica</span></h3><p><span data-l="en">The technical lead approves the CV. Only then does the booking link go out.</span><span data-l="es">El referente técnico aprueba el CV. Recién ahí sale el link para agendar.</span></p></div>
+  </div>
+  <div class="tags"><span>Power Automate</span><span>Microsoft Bookings</span><span><span data-l="en">Meeting transcripts</span><span data-l="es">Transcripciones de reuniones</span></span><span>Human in the loop</span></div>
+</section>
+
+<section>
+  <h2><span data-l="en">See it working</span><span data-l="es">Miralo funcionando</span></h2>
+  <p class="lede" style="margin-top:0"><span data-l="en">The ATS demo plays these flows with fictional candidates. Open it and press "Watch the automations".</span><span data-l="es">La demo del ATS reproduce estos flujos con candidatos ficticios. Abrila y tocá "Ver las automatizaciones".</span></p>
+  <div class="cta">
+    <a class="btn" href="/ats" target="_blank" rel="noopener"><span data-l="en">Open the ATS demo →</span><span data-l="es">Abrir la demo del ATS →</span></a>
+    <a class="btn g" href="https://www.linkedin.com/in/facundo-nicolas-villanueva/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn g" href="https://wa.me/5493874498444" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</section>
+</main>
+<footer><span data-l="en">Told without naming the company or using its data. The figures are my own estimate.</span><span data-l="es">Contado sin nombrar a la empresa ni usar sus datos. Las cifras son una estimación mía.</span></footer>
+<script>
+{
+const set=l=>{document.documentElement.lang=l;document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===l));
+document.title=l==='en'?'Six manual steps became one approval — Facu Villanueva':'Seis pasos a mano que ahora son una aprobación — Facu Villanueva';try{localStorage.setItem('lang',l)}catch(e){}};
+let l='en';try{if(localStorage.getItem('lang')==='es')l='es'}catch(e){}
+set(l);document.getElementById('lang').addEventListener('click',()=>set(document.documentElement.lang==='en'?'es':'en'));
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Facundo Nicolás Villanueva (Facu Villanueva)
 
-> Tech recruiter based in Salta, Argentina (GMT-3), working remotely. 5+ years running high-volume IT recruiting end to end, for technical, leadership and business roles. I design how the recruiting process runs: what gets automated, which rules every candidate record follows, and which metrics we track. I also do independent product work on HR software: requirements, functional specs and release review.
+> AI engineer based in Salta, Argentina (GMT-3), working remotely. I automate workflows and processes, design agent systems where a person approves what matters, and build with low-code and AI. Behind it: 5+ years running high-volume IT recruiting end to end, so I know where hiring processes break and which rules every record must follow.
 
 ## What I do
 
@@ -10,6 +10,10 @@
 - Structured interviews scored on defined signals that add up to a calculable overall score.
 - Recruiting metrics: time to hire, turnover, tenure, hiring-manager turnaround, and candidate time from process start to technical interview.
 - Testing AI tools before they touch a hiring decision, and writing the rules for how a team uses them.
+
+## Case study
+
+- [Six manual steps became one approval](https://facuvillanueva.com.ar/hiring-pipeline/): a recruiting pipeline where candidate emails, interview reports and the technical review run on their own and a person approves. Built with Power Automate, Microsoft Bookings and meeting transcripts. About 110 hours saved over roughly 300 candidates in 150 searches (my own estimate).
 
 ## Independent work
 
